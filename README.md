@@ -37,10 +37,6 @@ git clone https://github.com/anticristiancpu/lifegoals.git /opt/lifegoals
 bash /opt/lifegoals/install.sh
 ```
 
-Il repository è privato: quando `git clone` chiede le credenziali, usa il tuo utente GitHub e come password
-un **token** (GitHub → Settings → Developer settings → Personal access tokens → Fine-grained,
-accesso in sola lettura a *Contents* del solo repository `lifegoals`).
-
 Alla fine lo script stampa l'indirizzo, es. `http://192.168.1.50:8080`: aprilo dal browser.
 
 ### 3. Password (consigliata)
