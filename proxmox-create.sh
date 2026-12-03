@@ -8,7 +8,7 @@ set -euo pipefail
 
 CTID=${CTID:-$(pvesh get /cluster/nextid)}   # numero del container (default: il primo libero)
 CT_NAME=${CT_NAME:-lifegoals}
-STORAGE=${STORAGE:-local-lvm}                # dove creare il disco (local-lvm, local-zfs, ...)
+STORAGE=${STORAGE:-}                         # dove creare il disco (default: rilevato in automatico)
 TEMPLATE_STORAGE=${TEMPLATE_STORAGE:-local}  # dove stanno i template
 BRIDGE=${BRIDGE:-vmbr0}
 IP=${IP:-dhcp}                               # oppure es. 192.168.1.50/24
@@ -20,6 +20,13 @@ pveam update >/dev/null
 TEMPLATE=$(pveam available --section system | awk '/debian-12-standard/ {print $2}' | sort -V | tail -1)
 [ -n "$TEMPLATE" ] || { echo "Template Debian 12 non trovato"; exit 1; }
 pveam list "$TEMPLATE_STORAGE" | grep -q "$TEMPLATE" || pveam download "$TEMPLATE_STORAGE" "$TEMPLATE"
+
+if [ -z "$STORAGE" ]; then
+  # primo storage attivo che può ospitare dischi di container
+  STORAGE=$(pvesm status --content rootdir 2>/dev/null | awk 'NR>1 && $3=="active" {print $1; exit}')
+  [ -n "$STORAGE" ] || { echo "Nessuno storage per container trovato: indica STORAGE=<nome>"; pvesm status; exit 1; }
+fi
+echo "==> Storage per il disco: $STORAGE"
 
 NET="name=eth0,bridge=$BRIDGE,ip=$IP"
 [ -n "$GW" ] && NET="$NET,gw=$GW"

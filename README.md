@@ -23,7 +23,7 @@ bash <(curl -fsSL https://raw.githubusercontent.com/anticristiancpu/lifegoals/ma
 ```
 
 Crea un container Debian 12 (1 core, 256 MB RAM, 2 GB disco, DHCP, avvio automatico) e ci installa l'app.
-Se il tuo storage non è `local-lvm` (es. ZFS) o vuoi un IP fisso, anteponi le variabili:
+Lo storage del disco viene scelto in automatico. Per sceglierlo tu o per un IP fisso, anteponi le variabili:
 
 ```bash
 STORAGE=local-zfs IP=192.168.1.50/24 GW=192.168.1.1 bash <(curl -fsSL https://raw.githubusercontent.com/anticristiancpu/lifegoals/main/proxmox-create.sh)
