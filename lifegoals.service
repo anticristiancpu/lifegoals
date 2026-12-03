@@ -1,0 +1,17 @@
+[Unit]
+Description=Life Goals
+After=network.target
+
+[Service]
+User=lifegoals
+WorkingDirectory=/opt/lifegoals
+Environment=PORT=8080
+Environment=DATA_FILE=/opt/lifegoals/data/goals.json
+# Togli il commento e imposta una password per proteggere l'app:
+#Environment=APP_USER=admin
+#Environment=APP_PASSWORD=cambiami
+ExecStart=/usr/bin/python3 /opt/lifegoals/app.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

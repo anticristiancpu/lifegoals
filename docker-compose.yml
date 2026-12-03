@@ -1,0 +1,12 @@
+services:
+  lifegoals:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - APP_USER=admin
+      # imposta una password per proteggere l'app (vuota = nessun login)
+      - APP_PASSWORD=
