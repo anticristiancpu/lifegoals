@@ -21,6 +21,9 @@ PASSWORD = os.environ.get("APP_PASSWORD", "")
 MAX_BODY = 5 * 1024 * 1024
 
 DEFAULT_DATA = {
+    "phases": [
+        {"id": "f1", "name": "Fase 1", "period": "", "notes": ""},
+    ],
     "categories": [
         {"id": "salute", "name": "Salute", "icon": "💪", "color": "#10b981"},
         {"id": "carriera", "name": "Carriera", "icon": "💼", "color": "#6366f1"},
@@ -46,7 +49,7 @@ def read_data():
 
 def write_data(raw):
     data = json.loads(raw)
-    if not isinstance(data, dict) or not all(isinstance(data.get(k), list) for k in ("categories", "goals")):
+    if not isinstance(data, dict) or not all(isinstance(data.get(k), list) for k in ("phases", "categories", "goals")):
         raise ValueError("formato non valido")
     os.makedirs(os.path.dirname(DATA_FILE), exist_ok=True)
     tmp = DATA_FILE + ".tmp"

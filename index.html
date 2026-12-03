@@ -6,98 +6,108 @@
 <title>Life Goals</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
 <style>
-:root{--bg:#0f1117;--card:#181b24;--card2:#21252f;--bd:#2b303d;--tx:#e7e9f0;--mu:#8a90a3;--ac:#7c6cff;color-scheme:dark}
+:root{--bg:#0f1117;--card:#181b24;--card2:#21252f;--bd:#2b303d;--tx:#e7e9f0;--mu:#8a90a3;--ac:#7c6cff;--ok:#10b981;color-scheme:dark}
 @media(prefers-color-scheme:light){:root{--bg:#f4f5f9;--card:#fff;--card2:#eff0f5;--bd:#e0e2ea;--tx:#1c1f2b;--mu:#6b7186;color-scheme:light}}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{background:var(--card2);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;outline:none}
+input,select,textarea{background:var(--card2);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;outline:none;min-width:0}
 input:focus,select:focus,textarea:focus{border-color:var(--ac)}
-.btn{border:1px solid var(--bd);background:var(--card);padding:7px 14px;border-radius:10px;cursor:pointer;text-decoration:none;text-align:center}
+.btn{border:1px solid var(--bd);background:var(--card);padding:7px 14px;border-radius:10px;cursor:pointer;text-decoration:none;text-align:center;white-space:nowrap}
 .btn:hover{border-color:var(--mu)}
 .btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
 .ico{border:0;background:none;cursor:pointer;padding:2px 6px;border-radius:6px;opacity:.55}
 .ico:hover:not(:disabled){opacity:1;background:var(--card2)}
 .ico:disabled{opacity:.15;cursor:default}
+.tools{display:flex;opacity:0;transition:opacity .15s}
+:hover>.tools{opacity:1}
+@media(hover:none){.tools{opacity:1}}
+.bar{height:6px;background:var(--card2);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c,var(--ac));transition:width .3s}
+.tag{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
+.tag.c{background:var(--ac);color:#fff}
+.tag.d{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.late{color:#f43f5e}
 
-/* layout + barra laterale */
-.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--card);border-right:1px solid var(--bd);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
-.brand{font-size:19px;font-weight:700;padding:0 10px 14px}
-.side h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:18px 10px 6px}
-.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:7px 10px;border-radius:9px;cursor:pointer;text-align:left}
+/* layout */
+.app{display:grid;grid-template-columns:270px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--card);border-right:1px solid var(--bd);padding:18px 12px;display:flex;flex-direction:column;gap:4px}
+.brand{font-size:19px;font-weight:700;padding:0 10px 12px}
+.side h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:14px 10px 8px}
+.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:8px 10px;border-radius:9px;cursor:pointer;text-align:left}
 .nav:hover{background:var(--card2)}
-.nav.on{background:color-mix(in srgb,var(--c,var(--ac)) 20%,transparent);font-weight:600}
-.nav .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.nav small{color:var(--mu);font-weight:400}
+.on{background:color-mix(in srgb,var(--ac) 18%,transparent)!important}
 .side-foot{margin-top:auto;padding-top:16px;display:flex;flex-direction:column;gap:6px}
-main{padding:26px 28px 80px;max-width:920px;width:100%}
-.top{display:flex;align-items:center;gap:10px}
-.top h1{font-size:22px;margin:0}
+main{padding:26px 28px 80px;max-width:1100px;width:100%}
 .menu{display:none}
-.stats{color:var(--mu);font-size:14px;margin:4px 0 20px}
 .scrim{display:none}
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
-  .side{position:fixed;left:0;top:0;z-index:20;width:260px;transform:translateX(-100%);transition:transform .2s}
+  .side{position:fixed;left:0;top:0;z-index:20;width:280px;transform:translateX(-100%);transition:transform .2s}
   body.open-menu .side{transform:none;box-shadow:0 0 40px #0008}
   body.open-menu .scrim{display:block;position:fixed;inset:0;z-index:10;background:#0006}
-  .menu{display:inline-block}
-  main{padding:18px 14px 80px}
+  .menu{display:inline-block;margin-bottom:12px}
+  main{padding:16px 12px 80px}
 }
 
-/* card obiettivo */
-.goal{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:12px;margin-bottom:12px}
-.gh{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
-.gt{flex:1;min-width:0}
-.sub{font-size:13px;color:var(--mu)}
-.sub b{color:var(--tx);font-weight:600}
-.pct{font-weight:700;font-size:15px;min-width:44px;text-align:right}
-.segs{display:flex;gap:4px;margin-top:8px}
-.segs i{flex:1;height:7px;border-radius:4px;background:var(--card2)}
-.segs i.d{background:var(--c)}
-.segs i.c{background:repeating-linear-gradient(-45deg,var(--c) 0 4px,color-mix(in srgb,var(--c) 35%,var(--card2)) 4px 8px)}
-.chev{color:var(--mu);transition:transform .2s}
-.goal.open .chev{transform:rotate(90deg)}
-.body{padding:6px 16px 16px;border-top:1px solid var(--bd)}
-.notes{white-space:pre-wrap;color:var(--mu);margin:12px 0 0}
-.late{color:#f43f5e}
+/* cerchi numerati */
+.dot{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--bd);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mu);position:relative;z-index:1}
+.done>.dot,.done .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.cur>.dot,.cur .dot{border-color:var(--ac);color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
 
-/* timeline fasi */
-.tl{list-style:none;margin:16px 0 4px;padding:0}
-.tl li{position:relative;display:flex;gap:14px;padding-bottom:16px}
-.tl li::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:2px;background:var(--bd)}
-.tl li.done::before{background:var(--c)}
-.tl li:last-child::before{display:none}
-.dot{flex:0 0 32px;height:32px;border-radius:50%;border:2px solid var(--bd);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mu);cursor:pointer;position:relative;z-index:1;padding:0}
-.dot:hover{border-color:var(--c)}
-.done .dot{background:var(--c);border-color:var(--c);color:#fff}
-.cur .dot{border-color:var(--c);color:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
-.pb{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:32px}
-.pt{flex:1;min-width:0}
-.done .pt span{color:var(--mu);text-decoration:line-through}
-.cur .pt span{font-weight:700}
-.cur .pb{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:10px;padding:4px 4px 4px 10px;margin-left:-6px}
-.tag{font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:6px;white-space:nowrap;vertical-align:1px}
-.tag.d{background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c)}
-.tag.c{background:var(--c);color:#fff}
-.ptools{display:flex;opacity:0;transition:opacity .15s}
-.tl li:hover .ptools{opacity:1}
-@media(hover:none){.ptools{opacity:1}}
-.tl li.new .dot{border-style:dashed;cursor:default;font-size:16px}
-.tl li.new form{flex:1;display:flex;gap:8px}
-.tl li.new input{flex:1}
-.tools{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:8px;padding-top:12px;border-top:1px dashed var(--bd)}
-.tools select{margin-right:auto}
-.empty{text-align:center;color:var(--mu);padding:56px 0}
+/* timeline fasi nella barra laterale */
+.ptl{list-style:none;margin:0;padding:0}
+.ptl li{position:relative;display:flex;gap:12px;padding:8px 10px 10px;border-radius:10px;cursor:pointer}
+.ptl li:hover{background:var(--card2)}
+.ptl li::before{content:'';position:absolute;left:24px;top:38px;bottom:-8px;width:2px;background:var(--bd)}
+.ptl li.done::before{background:var(--ok)}
+.ptl li:last-child::before{display:none}
+.pi{flex:1;min-width:0}
+.pn{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm{font-size:12px;color:var(--mu);margin-bottom:4px}
+.ptl .bar{height:4px}
+.done .bar i{background:var(--ok)}
+
+/* fase nel contenuto principale */
+.overview h1{margin:0;font-size:24px}
+.overview p{color:var(--mu);margin:2px 0 22px}
+.phase{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin-bottom:22px}
+.phase.cur{border-color:color-mix(in srgb,var(--ac) 55%,var(--bd))}
+.ph-head{display:flex;align-items:center;gap:14px}
+.ph-head .dot{flex-basis:44px;height:44px;font-size:17px}
+.ph-head .grow{flex:1;min-width:0}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+.ph-head h2{margin:0;font-size:21px;line-height:1.25}
+.pct{font-weight:700;font-size:18px}
+.phase>.bar{margin:14px 0 4px;height:8px}
+.done>.bar i{background:var(--ok)}
+.notes{white-space:pre-wrap;color:var(--mu);margin:10px 0 0}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:16px 0}
+.grp{background:var(--card2);border-radius:12px;border-top:3px solid var(--c);padding:10px 12px 8px}
+.grp-h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.grp-h b{flex:1}
+.grp-h small{color:var(--mu)}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{display:flex;align-items:flex-start;gap:10px;padding:6px 0;border-top:1px solid var(--bd)}
+.grp li:first-child{border-top:0}
+.chk{flex:0 0 22px;height:22px;margin-top:1px;border-radius:50%;border:2px solid var(--c);background:none;cursor:pointer;color:#fff;font-size:12px;font-weight:700;padding:0;display:grid;place-items:center}
+.chk:hover{background:color-mix(in srgb,var(--c) 25%,transparent)}
+.grp li.done .chk{background:var(--c)}
+.gt{flex:1;min-width:0}
+.gt small{display:block;font-size:12px;color:var(--mu);white-space:pre-wrap}
+.grp li.done .gt>span{text-decoration:line-through;color:var(--mu)}
+.add{display:flex;gap:8px;flex-wrap:wrap}
+.add input{flex:1 1 200px}
+.empty{color:var(--mu);text-align:center;padding:18px 0}
+.big-empty{text-align:center;color:var(--mu);padding:60px 0}
 
 dialog{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:20px;width:min(480px,94vw)}
 dialog::backdrop{background:#0009}
 dialog h2{margin:0 0 14px;font-size:18px}
 dialog label{display:block;margin-bottom:10px;font-size:13px;color:var(--mu)}
 dialog label>*{display:block;width:100%;margin-top:4px;color:var(--tx)}
-dialog .tools{border:0;padding-top:0}
 .row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.dlg-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
 .cr{display:flex;gap:6px;margin-bottom:6px;align-items:center}
 .cr .i{width:52px;text-align:center}.cr .nm{flex:1}
 .cr input[type=color]{width:44px;height:36px;padding:2px}
@@ -107,60 +117,78 @@ dialog .tools{border:0;padding-top:0}
 <div class="app">
   <aside class="side">
     <div class="brand">🎯 Life Goals</div>
-    <button class="btn pri" data-a="new">+ Nuovo obiettivo</button>
-    <h3>Categorie</h3>
-    <div id="cats"></div>
-    <h3>Stato</h3>
-    <div id="status"></div>
+    <button class="nav" data-a="sel" data-id="all" id="nav-all">🗺️ Tutte le fasi</button>
+    <h3>Fasi</h3>
+    <ol class="ptl" id="phases"></ol>
+    <button class="btn" data-a="newphase">+ Nuova fase</button>
     <div class="side-foot">
-      <button class="btn" data-a="cats">⚙️ Gestisci categorie</button>
+      <button class="btn" data-a="cats">🏷️ Gestisci categorie</button>
       <a class="btn" href="api/export">⬇️ Scarica backup</a>
     </div>
   </aside>
   <div class="scrim" data-a="menu"></div>
   <main>
-    <div class="top"><button class="btn menu" data-a="menu">☰</button><h1 id="title"></h1></div>
-    <div class="stats" id="stats"></div>
-    <div id="list"></div>
+    <button class="btn menu" data-a="menu">☰ Fasi</button>
+    <div id="main"></div>
   </main>
 </div>
 
+<dialog id="pd"><form method="dialog">
+  <h2 id="pdt"></h2>
+  <label>Nome della fase<input name="name" required placeholder="Es. Costruire le basi"></label>
+  <label>Periodo<input name="period" placeholder="Es. 2026 – 2027"></label>
+  <label>Note<textarea name="notes" rows="3"></textarea></label>
+  <div class="dlg-btns"><button type="button" class="btn" data-a="close">Annulla</button><button class="btn pri" value="ok">Salva</button></div>
+</form></dialog>
+
 <dialog id="gd"><form method="dialog">
-  <h2 id="gdt"></h2>
-  <label>Titolo<input name="title" required placeholder="Es. Correre una maratona"></label>
+  <h2>Modifica obiettivo</h2>
+  <label>Obiettivo<input name="title" required></label>
   <div class="row">
+    <label>Fase<select name="phase"></select></label>
     <label>Categoria<select name="category"></select></label>
-    <label>Stato<select name="status"></select></label>
   </div>
   <label>Data obiettivo<input type="date" name="target"></label>
-  <label>Note / perché è importante<textarea name="notes" rows="3"></textarea></label>
-  <div class="tools"><button type="button" class="btn" data-a="close">Annulla</button><button class="btn pri" value="ok">Salva</button></div>
+  <label>Note<textarea name="notes" rows="3"></textarea></label>
+  <div class="dlg-btns"><button type="button" class="btn" data-a="close">Annulla</button><button class="btn pri" value="ok">Salva</button></div>
 </form></dialog>
 
 <dialog id="cd"><form method="dialog">
   <h2>Categorie</h2>
   <div id="cl"></div>
   <button type="button" class="btn" data-a="addcat">+ Aggiungi</button>
-  <div class="tools"><button type="button" class="btn" data-a="close">Annulla</button><button class="btn pri" value="ok">Salva</button></div>
+  <div class="dlg-btns"><button type="button" class="btn" data-a="close">Annulla</button><button class="btn pri" value="ok">Salva</button></div>
 </form></dialog>
 
 <script>
-const S = {active:'🚀 In corso', idea:'💡 Da iniziare', paused:'⏸️ In pausa', done:'🏆 Raggiunto'};
-const NOCAT = {name:'Senza categoria', icon:'📁', color:'#64748b'};
-let D = {categories:[], goals:[]}, fCat = 'all', fSt = 'active', editing = null;
-const open = new Set();
+const NOCAT = {id: '', name: 'Senza categoria', icon: '📁', color: '#64748b'};
+let D = {phases: [], categories: [], goals: []}, sel = 'all', editing = null, lastCat = '';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const cat = id => D.categories.find(c => c.id === id) || NOCAT;
-const goal = id => D.goals.find(g => g.id === id);
-const prog = g => g.status === 'done' ? 100 : g.phases.length ? Math.round(100 * g.phases.filter(p => p.done).length / g.phases.length) : 0;
-const curPhase = g => g.status === 'done' ? -1 : g.phases.findIndex(p => !p.done);
+const byId = (list, id) => list.find(x => x.id === id);
+function stats(p) {
+  const gs = D.goals.filter(g => g.phase === p.id), d = gs.filter(g => g.done).length;
+  return {n: gs.length, d, pct: gs.length ? Math.round(100 * d / gs.length) : 0};
+}
+const curIdx = () => D.phases.findIndex(p => { const s = stats(p); return !s.n || s.d < s.n; });
+const phaseState = (p, i) => { const s = stats(p); return s.n && s.d === s.n ? 'done' : i === curIdx() ? 'cur' : ''; };
+
+// converte i dati della versione precedente (obiettivi con fasi interne)
+function migrate(d) {
+  if (Array.isArray(d.phases)) return d;
+  const f = {id: uid(), name: 'Fase 1', period: '', notes: ''};
+  return {phases: [f], categories: d.categories || [], goals: (d.goals || []).map(g => ({
+    id: g.id || uid(), phase: f.id, category: g.category || '', title: g.title,
+    done: g.status === 'done', target: g.target || '', notes: g.notes || ''}))};
+}
 
 async function load() {
   const r = await fetch('api/data', {cache: 'no-store'});
-  D = await r.json();
+  D = migrate(await r.json());
+  lastCat = D.categories[0]?.id || '';
   render();
 }
 async function save() {
@@ -172,102 +200,120 @@ async function save() {
 function due(g) {
   if (!g.target) return '';
   const d = new Date(g.target + 'T00:00'), days = Math.round((d - new Date().setHours(0,0,0,0)) / 864e5);
-  const txt = ' · 📅 ' + d.toLocaleDateString('it-IT', {day:'numeric', month:'short', year:'numeric'});
-  if (g.status === 'done') return txt;
-  if (days < 0) return `<span class="late">${txt} (scaduto)</span>`;
-  return txt + (days <= 60 ? ` (tra ${days} g)` : '');
+  const txt = '📅 ' + d.toLocaleDateString('it-IT', {day: 'numeric', month: 'short', year: 'numeric'});
+  return !g.done && days < 0 ? `<span class="late">${txt} (scaduto)</span>` : txt;
 }
 
 function render() {
-  const inCat = D.goals.filter(g => fCat === 'all' || (cat(g.category).id || '') === fCat);
-  const cats = [{id:'all', name:'Tutte', icon:'🌐'}, ...D.categories];
-  if (D.goals.some(g => !cat(g.category).id)) cats.push({id:'', ...NOCAT});
-  $('#cats').innerHTML = cats.map(c => {
-    const n = c.id === 'all' ? D.goals.length : D.goals.filter(g => (cat(g.category).id || '') === c.id).length;
-    return `<button class="nav ${fCat === c.id ? 'on' : ''}" style="--c:${esc(c.color || '')}" data-a="fcat" data-id="${esc(c.id)}"><span>${esc(c.icon)}</span><span class="nm">${esc(c.name)}</span><small>${n}</small></button>`;
+  if (sel !== 'all' && !byId(D.phases, sel)) sel = 'all';
+  $('#nav-all').classList.toggle('on', sel === 'all');
+  $('#phases').innerHTML = D.phases.map((p, i) => {
+    const s = stats(p), st = phaseState(p, i);
+    return `<li class="${st} ${sel === p.id ? 'on' : ''}" data-a="sel" data-id="${p.id}">
+      <span class="dot">${st === 'done' ? '✓' : i + 1}</span>
+      <div class="pi"><div class="pn">${esc(p.name)}</div>
+        <div class="pm">${p.period ? esc(p.period) + ' · ' : ''}${s.d}/${s.n} obiettivi</div>
+        <div class="bar"><i style="width:${s.pct}%"></i></div></div></li>`;
   }).join('');
-  $('#status').innerHTML = [['all', '📋 Tutti'], ...Object.entries(S)].map(([k, v]) =>
-    `<button class="nav ${fSt === k ? 'on' : ''}" data-a="fst" data-id="${k}"><span class="nm">${v}</span><small>${k === 'all' ? inCat.length : inCat.filter(g => g.status === k).length}</small></button>`).join('');
 
-  const c = fCat === 'all' ? {icon:'🌐', name:'Tutti gli obiettivi'} : cats.find(x => x.id === fCat) || NOCAT;
-  $('#title').textContent = `${c.icon} ${c.name}`;
-  const active = inCat.filter(g => g.status === 'active');
-  const avg = active.length ? Math.round(active.reduce((a, g) => a + prog(g), 0) / active.length) : 0;
-  $('#stats').textContent = `${inCat.length} obiettivi · ${inCat.filter(g => g.status === 'done').length} raggiunti · avanzamento medio in corso ${avg}%`;
-
-  const list = inCat.filter(g => fSt === 'all' || g.status === fSt)
-    .sort((a, b) => (a.target || '9999').localeCompare(b.target || '9999'));
-  $('#list').innerHTML = list.length ? list.map(goalHtml).join('') : '<div class="empty">Nessun obiettivo qui.<br>Aggiungine uno con “+ Nuovo obiettivo”.</div>';
-}
-
-function goalHtml(g) {
-  const c = cat(g.category), p = prog(g), cur = curPhase(g), n = g.phases.length, isOpen = open.has(g.id);
-  const sub = g.status === 'done' ? 'Obiettivo raggiunto 🎉'
-    : !n ? 'Nessuna fase definita'
-    : cur < 0 ? 'Tutte le fasi completate ✓'
-    : `Fase ${cur + 1} di ${n} · <b>${esc(g.phases[cur].title)}</b>`;
-  const segs = (n ? g.phases : [{}]).map((ph, i) =>
-    `<i class="${g.status === 'done' || ph.done ? 'd' : i === cur ? 'c' : ''}"></i>`).join('');
-
-  let body = '';
-  if (isOpen) {
-    body = `<div class="body">
-      ${g.notes ? `<p class="notes">${esc(g.notes)}</p>` : ''}
-      <ol class="tl">${g.phases.map((ph, i) => {
-        const st = ph.done ? 'done' : i === cur ? 'cur' : '';
-        const tag = ph.done ? '<span class="tag d">Completata</span>' : i === cur ? '<span class="tag c">In corso</span>' : '';
-        return `<li class="${st}">
-          <button class="dot" data-a="ph" data-id="${g.id}" data-i="${i}" title="${ph.done ? 'Segna come da fare' : 'Segna come completata'}">${ph.done ? '✓' : i + 1}</button>
-          <div class="pb">
-            <div class="pt"><span>${esc(ph.title)}</span>${tag}</div>
-            <div class="ptools">
-              <button class="ico" data-a="up" data-id="${g.id}" data-i="${i}" ${i ? '' : 'disabled'} title="Sposta su">↑</button>
-              <button class="ico" data-a="down" data-id="${g.id}" data-i="${i}" ${i < n - 1 ? '' : 'disabled'} title="Sposta giù">↓</button>
-              <button class="ico" data-a="rn" data-id="${g.id}" data-i="${i}" title="Rinomina">✏️</button>
-              <button class="ico" data-a="rm" data-id="${g.id}" data-i="${i}" title="Elimina">✕</button>
-            </div>
-          </div></li>`;
-      }).join('')}
-        <li class="new"><span class="dot">+</span>
-          <form data-f="ph" data-id="${g.id}"><input name="t" placeholder="${n ? 'Aggiungi la fase successiva…' : 'Aggiungi la prima fase…'}" autocomplete="off"><button class="btn">Aggiungi</button></form></li>
-      </ol>
-      <div class="tools">
-        <select data-ch="st" data-id="${g.id}">${Object.entries(S).map(([k, v]) => `<option value="${k}" ${g.status === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
-        <button class="btn" data-a="edit" data-id="${g.id}">Modifica</button>
-        <button class="btn" data-a="del" data-id="${g.id}">Elimina</button>
-      </div></div>`;
+  const list = sel === 'all' ? D.phases : [byId(D.phases, sel)];
+  let head = '';
+  if (sel === 'all') {
+    const tot = D.goals.length, done = D.goals.filter(g => g.done).length;
+    head = `<div class="overview"><h1>🗺️ Il mio percorso</h1><p>${D.phases.length} fasi · ${done}/${tot} obiettivi raggiunti</p></div>`;
   }
-  return `<div class="goal ${isOpen ? 'open' : ''}" style="--c:${esc(c.color)}">
-    <div class="gh" data-a="toggle" data-id="${g.id}">
-      <span style="font-size:24px">${esc(c.icon)}</span>
-      <div class="gt"><b>${esc(g.title)}</b><div class="sub">${sub}${due(g)}</div><div class="segs">${segs}</div></div>
-      <span class="pct">${p}%</span><span class="chev">›</span>
-    </div>${body}</div>`;
+  $('#main').innerHTML = head + (list.length ? list.map(phaseHtml).join('')
+    : '<div class="big-empty">Nessuna fase. Creane una con “+ Nuova fase”.</div>');
 }
 
+function phaseHtml(p) {
+  const i = D.phases.indexOf(p), s = stats(p), st = phaseState(p, i);
+  const gs = D.goals.filter(g => g.phase === p.id);
+  const groups = [...D.categories, NOCAT]
+    .map(c => ({c, items: gs.filter(g => cat(g.category).id === c.id)}))
+    .filter(x => x.items.length);
+  const catOpts = [...D.categories, NOCAT].map(c => `<option value="${esc(c.id)}" ${c.id === lastCat ? 'selected' : ''}>${esc(c.icon + ' ' + c.name)}</option>`).join('');
+  return `<section class="phase ${st}">
+    <div class="ph-head">
+      <span class="dot">${st === 'done' ? '✓' : i + 1}</span>
+      <div class="grow">
+        <div class="eyebrow">Fase ${i + 1}${p.period ? ' · ' + esc(p.period) : ''}${st === 'cur' ? '<span class="tag c">In corso</span>' : st === 'done' ? '<span class="tag d">Completata</span>' : ''}</div>
+        <h2>${esc(p.name)}</h2>
+      </div>
+      <div class="tools">
+        <button class="ico" data-a="pup" data-id="${p.id}" ${i ? '' : 'disabled'} title="Sposta prima">↑</button>
+        <button class="ico" data-a="pdown" data-id="${p.id}" ${i < D.phases.length - 1 ? '' : 'disabled'} title="Sposta dopo">↓</button>
+        <button class="ico" data-a="editphase" data-id="${p.id}" title="Modifica fase">✏️</button>
+        <button class="ico" data-a="delphase" data-id="${p.id}" title="Elimina fase">🗑️</button>
+      </div>
+      <span class="pct">${s.pct}%</span>
+    </div>
+    <div class="bar"><i style="width:${s.pct}%"></i></div>
+    ${p.notes ? `<p class="notes">${esc(p.notes)}</p>` : ''}
+    ${groups.length ? `<div class="groups">${groups.map(groupHtml).join('')}</div>` : '<div class="empty">Nessun obiettivo in questa fase.</div>'}
+    <form class="add" data-f="goal" data-id="${p.id}">
+      <input name="t" placeholder="Nuovo obiettivo per questa fase…" autocomplete="off">
+      <select name="c">${catOpts}</select>
+      <button class="btn pri">Aggiungi</button>
+    </form>
+  </section>`;
+}
+
+function groupHtml({c, items}) {
+  const d = items.filter(g => g.done).length;
+  items = [...items].sort((a, b) => a.done - b.done);
+  return `<div class="grp" style="--c:${esc(c.color)}">
+    <div class="grp-h"><span>${esc(c.icon)}</span><b>${esc(c.name)}</b><small>${d}/${items.length}</small></div>
+    <ul>${items.map(g => `<li class="${g.done ? 'done' : ''}">
+      <button class="chk" data-a="tog" data-id="${g.id}" title="${g.done ? 'Segna come da fare' : 'Segna come raggiunto'}">${g.done ? '✓' : ''}</button>
+      <div class="gt"><span>${esc(g.title)}</span>${g.target ? `<small>${due(g)}</small>` : ''}${g.notes ? `<small>${esc(g.notes)}</small>` : ''}</div>
+      <div class="tools"><button class="ico" data-a="edit" data-id="${g.id}" title="Modifica">✏️</button><button class="ico" data-a="del" data-id="${g.id}" title="Elimina">✕</button></div>
+    </li>`).join('')}</ul></div>`;
+}
+
+// --- dialog fase ---
+function editPhase(p) {
+  editing = p;
+  const E = $('#pd form').elements;
+  $('#pdt').textContent = p ? 'Modifica fase' : 'Nuova fase';
+  E.name.value = p?.name || `Fase ${D.phases.length + 1}`;
+  E.period.value = p?.period || '';
+  E.notes.value = p?.notes || '';
+  $('#pd').returnValue = '';
+  $('#pd').showModal();
+  E.name.select();
+}
+$('#pd').addEventListener('close', () => {
+  if ($('#pd').returnValue !== 'ok') return;
+  const E = $('#pd form').elements;
+  const v = {name: E.name.value.trim(), period: E.period.value.trim(), notes: E.notes.value.trim()};
+  if (editing) Object.assign(editing, v);
+  else { const p = {id: uid(), ...v}; D.phases.push(p); sel = p.id; }
+  save();
+});
+
+// --- dialog obiettivo ---
 function editGoal(g) {
   editing = g;
   const E = $('#gd form').elements;
-  $('#gdt').textContent = g ? 'Modifica obiettivo' : 'Nuovo obiettivo';
-  E.category.innerHTML = '<option value="">— Nessuna —</option>' + D.categories.map(c => `<option value="${esc(c.id)}">${esc(c.icon + ' ' + c.name)}</option>`).join('');
-  E.status.innerHTML = Object.entries(S).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
-  E.title.value = g?.title || '';
-  E.category.value = g ? (g.category || '') : (fCat === 'all' ? '' : fCat);
-  E.status.value = g?.status || 'active';
-  E.target.value = g?.target || '';
-  E.notes.value = g?.notes || '';
+  E.phase.innerHTML = D.phases.map((p, i) => `<option value="${esc(p.id)}">${i + 1}. ${esc(p.name)}</option>`).join('');
+  E.category.innerHTML = [...D.categories, NOCAT].map(c => `<option value="${esc(c.id)}">${esc(c.icon + ' ' + c.name)}</option>`).join('');
+  E.title.value = g.title;
+  E.phase.value = g.phase;
+  E.category.value = cat(g.category).id;
+  E.target.value = g.target || '';
+  E.notes.value = g.notes || '';
   $('#gd').returnValue = '';
   $('#gd').showModal();
 }
 $('#gd').addEventListener('close', () => {
   if ($('#gd').returnValue !== 'ok') return;
   const E = $('#gd form').elements;
-  const v = {title: E.title.value.trim(), category: E.category.value, status: E.status.value, target: E.target.value, notes: E.notes.value.trim()};
-  if (editing) Object.assign(editing, v);
-  else { const g = {id: uid(), phases: [], ...v}; D.goals.push(g); open.add(g.id); if (fSt !== 'all') fSt = v.status; }
+  Object.assign(editing, {title: E.title.value.trim(), phase: E.phase.value, category: E.category.value, target: E.target.value, notes: E.notes.value.trim()});
   save();
 });
 
+// --- dialog categorie ---
 const catRow = c => `<div class="cr" data-id="${esc(c.id)}">
   <input class="i" value="${esc(c.icon)}" maxlength="4"><input class="nm" value="${esc(c.name)}" placeholder="Nome">
   <input type="color" value="${esc(c.color)}"><button type="button" class="ico" data-a="rmcat" title="Elimina">✕</button></div>`;
@@ -283,29 +329,37 @@ $('#cd').addEventListener('close', () => {
     name: r.querySelector('.nm').value.trim() || 'Senza nome', color: r.querySelector('[type=color]').value}));
   const ids = new Set(D.categories.map(c => c.id));
   D.goals.forEach(g => { if (g.category && !ids.has(g.category)) g.category = ''; });
-  if (fCat !== 'all' && fCat !== '' && !ids.has(fCat)) fCat = 'all';
+  if (!ids.has(lastCat)) lastCat = D.categories[0]?.id || '';
   save();
 });
+
+function movePhase(id, dir) {
+  const i = D.phases.findIndex(p => p.id === id), j = i + dir;
+  [D.phases[i], D.phases[j]] = [D.phases[j], D.phases[i]];
+  save();
+}
 
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
   if (!el || el.disabled) return;
-  const id = el.dataset.id, i = +el.dataset.i, g = goal(id);
+  const id = el.dataset.id, g = byId(D.goals, id), p = byId(D.phases, id);
   switch (el.dataset.a) {
-    case 'fcat': fCat = id; document.body.classList.remove('open-menu'); render(); break;
-    case 'fst': fSt = id; document.body.classList.remove('open-menu'); render(); break;
+    case 'sel': sel = id; document.body.classList.remove('open-menu'); render(); scrollTo(0, 0); break;
     case 'menu': document.body.classList.toggle('open-menu'); break;
-    case 'toggle': open.has(id) ? open.delete(id) : open.add(id); render(); break;
-    case 'new': document.body.classList.remove('open-menu'); editGoal(); break;
+    case 'newphase': document.body.classList.remove('open-menu'); editPhase(); break;
+    case 'editphase': editPhase(p); break;
+    case 'delphase': {
+      const n = D.goals.filter(x => x.phase === id).length;
+      if (confirm(`Eliminare la fase "${p.name}"${n ? ` e i suoi ${n} obiettivi` : ''}?`)) {
+        D.phases = D.phases.filter(x => x !== p); D.goals = D.goals.filter(x => x.phase !== id); save();
+      }
+      break;
+    }
+    case 'pup': movePhase(id, -1); break;
+    case 'pdown': movePhase(id, 1); break;
+    case 'tog': g.done = !g.done; save(); break;
     case 'edit': editGoal(g); break;
     case 'del': if (confirm(`Eliminare "${g.title}"?`)) { D.goals = D.goals.filter(x => x !== g); save(); } break;
-    case 'ph': g.phases[i].done = !g.phases[i].done; save(); break;
-    case 'up': case 'down': {
-      const j = el.dataset.a === 'up' ? i - 1 : i + 1;
-      [g.phases[i], g.phases[j]] = [g.phases[j], g.phases[i]]; save(); break;
-    }
-    case 'rn': { const t = prompt('Nome della fase', g.phases[i].title); if (t?.trim()) { g.phases[i].title = t.trim(); save(); } break; }
-    case 'rm': if (confirm(`Eliminare la fase "${g.phases[i].title}"?`)) { g.phases.splice(i, 1); save(); } break;
     case 'cats': editCats(); break;
     case 'addcat': $('#cl').insertAdjacentHTML('beforeend', catRow({id: uid(), icon: '🎯', name: '', color: '#7c6cff'})); $('#cl .cr:last-child .nm').focus(); break;
     case 'rmcat': el.closest('.cr').remove(); break;
@@ -313,22 +367,16 @@ document.addEventListener('click', e => {
   }
 });
 
-document.addEventListener('change', e => {
-  const el = e.target;
-  if (el.dataset.ch !== 'st') return;
-  goal(el.dataset.id).status = el.value;
-  save();
-});
-
 document.addEventListener('submit', e => {
   const f = e.target;
-  if (f.dataset.f !== 'ph') return;
+  if (f.dataset.f !== 'goal') return;
   e.preventDefault();
   const t = f.elements.t.value.trim();
   if (!t) return;
-  goal(f.dataset.id).phases.push({title: t, done: false});
+  lastCat = f.elements.c.value;
+  D.goals.push({id: uid(), phase: f.dataset.id, category: lastCat, title: t, done: false, target: '', notes: ''});
   save();
-  document.querySelector(`form[data-f="ph"][data-id="${f.dataset.id}"] input`)?.focus();
+  document.querySelector(`form[data-f="goal"][data-id="${f.dataset.id}"] input`)?.focus();
 });
 
 load();

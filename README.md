@@ -2,9 +2,11 @@
 
 App self-hosted minimale per gestire i propri obiettivi di vita.
 
-- **Categorie** personalizzabili (icona, nome, colore)
-- **Obiettivi** con stato (da iniziare / in corso / in pausa / raggiunto), data e note
-- **Fasi** ordinate per ogni obiettivo: spunta, riordina, rinomina. L'avanzamento è calcolato dalle fasi completate
+- **Fasi** della vita al centro (es. "Fase 1 · 2026 – 2027"), ordinate e mostrate come timeline nella barra laterale.
+  La fase in corso è la prima che ha ancora obiettivi da raggiungere
+- **Obiettivi** dentro ogni fase, da spuntare quando raggiunti, con data e note facoltative
+- **Categorie** (icona, nome, colore) per raggruppare gli obiettivi all'interno di ogni fase
+- Vista "Tutte le fasi" con l'intero percorso, oppure una fase alla volta
 - Login opzionale (Basic Auth) e backup con un click
 
 Zero dipendenze: solo Python 3 (già presente su Debian/Ubuntu). I dati stanno in un unico file `data/goals.json`.
