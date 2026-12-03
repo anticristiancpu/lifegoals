@@ -14,24 +14,61 @@ Consuma ~15 MB di RAM.
 
 ## Installazione su Proxmox (LXC, consigliata)
 
-1. Crea un container LXC **Debian 12**, unprivileged, 1 core, 128–256 MB RAM, 2 GB disco.
-2. Copia la cartella nel container (dall'host Proxmox, con `<ID>` = numero del container):
-   ```bash
-   pct exec <ID> -- mkdir -p /opt/lifegoals
-   pct push <ID> app.py /opt/lifegoals/app.py
-   pct push <ID> index.html /opt/lifegoals/index.html
-   pct push <ID> lifegoals.service /etc/systemd/system/lifegoals.service
-   ```
-3. Dentro il container (`pct enter <ID>`):
-   ```bash
-   useradd --system --home /opt/lifegoals --shell /usr/sbin/nologin lifegoals
-   mkdir -p /opt/lifegoals/data && chown -R lifegoals: /opt/lifegoals
-   systemctl daemon-reload && systemctl enable --now lifegoals
-   ```
-4. Apri `http://<IP-del-container>:8080`.
+### 1. Crea il container
 
-Per mettere una password: modifica `/etc/systemd/system/lifegoals.service` (righe `APP_USER` / `APP_PASSWORD`),
-poi `systemctl daemon-reload && systemctl restart lifegoals`.
+Nell'interfaccia web di Proxmox:
+
+1. Seleziona lo storage `local` → **CT Templates** → **Templates** → scarica `debian-12-standard`.
+2. **Create CT** (in alto a destra):
+   - *General*: hostname `lifegoals`, imposta la password di root, lascia "Unprivileged container" spuntato
+   - *Template*: `debian-12-standard`
+   - *Disks*: 2 GB · *CPU*: 1 core · *Memory*: 256 MB, swap 256 MB
+   - *Network*: `vmbr0`, IPv4 **DHCP** (o un IP statico, es. `192.168.1.50/24` con gateway)
+   - *Confirm*: spunta "Start after created"
+3. Nelle *Options* del container imposta **Start at boot = Yes**, così riparte con il server.
+
+### 2. Installa l'app
+
+Apri la **Console** del container (login `root`) ed esegui:
+
+```bash
+apt update && apt install -y git
+git clone https://github.com/anticristiancpu/lifegoals.git /opt/lifegoals
+bash /opt/lifegoals/install.sh
+```
+
+Il repository è privato: quando `git clone` chiede le credenziali, usa il tuo utente GitHub e come password
+un **token** (GitHub → Settings → Developer settings → Personal access tokens → Fine-grained,
+accesso in sola lettura a *Contents* del solo repository `lifegoals`).
+
+Alla fine lo script stampa l'indirizzo, es. `http://192.168.1.50:8080`: aprilo dal browser.
+
+### 3. Password (consigliata)
+
+```bash
+nano /etc/systemd/system/lifegoals.service
+```
+
+Togli il `#` dalle righe `APP_USER` e `APP_PASSWORD` e scegli la password, poi:
+
+```bash
+systemctl daemon-reload && systemctl restart lifegoals
+```
+
+### Aggiornare l'app
+
+```bash
+cd /opt/lifegoals && git pull && bash install.sh
+```
+
+I tuoi dati (`/opt/lifegoals/data/`) e la password restano intatti.
+
+### Comandi utili
+
+```bash
+systemctl status lifegoals     # stato
+journalctl -u lifegoals -f     # log
+```
 
 > La Basic Auth su HTTP manda la password in chiaro: va bene in LAN; se esponi l'app fuori, mettila dietro un reverse proxy con HTTPS (Nginx Proxy Manager, Caddy, Traefik…).
 
